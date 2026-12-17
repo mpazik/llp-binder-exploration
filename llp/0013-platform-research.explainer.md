@@ -1,3 +1,12 @@
+---
+related:
+  - 0001-trust-model
+  - 0002-review-engine-pipeline
+  - 0003-model-runtimes-and-credentials
+  - 0006-config-schema-loading-routing
+  - 0009-adoption-templates-and-ci-workflows
+---
+
 # LLP 0013: Built-in Platform Research
 
 **Type:** Explainer
@@ -5,7 +14,6 @@
 **Systems:** Research, Security, Runtime, Config, Packaging
 **Author:** Expo
 **Date:** 2026-08-06
-**Related:** [LLP 0001](0001-trust-model.principles.md), [LLP 0002](0002-review-engine-pipeline.explainer.md), [LLP 0003](0003-model-runtimes-and-credentials.explainer.md), [LLP 0006](0006-config-schema-loading-routing.explainer.md), [LLP 0009](0009-adoption-templates-and-ci-workflows.guide.md)
 
 `@expo/code-review-cli` ships a documentation-search MCP as a second binary in
 the same npm package. ECR exposes that bounded MCP directly to reviewer and cross-file

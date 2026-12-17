@@ -1,0 +1,147 @@
+@import "tailwindcss" source(none);
+@source "./explorer.tsx";
+@source "./components/ui";
+
+@theme inline {
+  --font-sans: system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-success: light-dark(#149964, #4cd99d);
+  --color-warning: light-dark(#e79c21, #ffbd57);
+  --color-raised: light-dark(white, #394463);
+  --color-card: var(--card);
+  --color-field: var(--field);
+  --color-popover: var(--popover);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+}
+
+:root {
+  color-scheme: light dark;
+  --background: light-dark(white, #101722);
+  --card: light-dark(oklch(0.999 0 0), #192332);
+  --field: light-dark(oklch(0.975 0 0), #222f41);
+  --popover: light-dark(oklch(0.999 0 0), #222f41);
+  --foreground: light-dark(#1a2235, #eef1fa);
+  --muted: light-dark(#edf0f6, #222f41);
+  --muted-foreground: light-dark(#5b667a, #b5becc);
+  --border: light-dark(oklch(0.91 0 0), #354358);
+  --input: light-dark(oklch(0.83 0 0), #64748b);
+  --primary: light-dark(#4943c8, #bab5ff);
+  --accent: light-dark(#efeeff, #303955);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    background: var(--background);
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+article {
+  scrollbar-gutter: stable;
+}
+aside {
+  color-scheme: dark;
+  --background: #1a2235;
+  --foreground: #f4f6ff;
+  --card: #252f45;
+  --input: #404b62;
+  --field: #303b55;
+  --muted: #263049;
+  --muted-foreground: #b2bed5;
+  --primary: #b7afff;
+}
+.entry[aria-current="true"] {
+  --muted-foreground: #d0caff;
+  background: #394363;
+  font-weight: 500;
+  box-shadow:
+    0 2px 6px #0c122533,
+    inset 0 0 0 1px #515f87;
+}
+
+.prose {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.prose > * + * {
+  margin-top: 1.15em;
+}
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
+  margin-block: 1.75em 0.625em;
+  line-height: 1.35;
+  scroll-margin-top: 2rem;
+}
+.prose :is(h1, h2) {
+  font-size: 1.3em;
+}
+.prose h3 {
+  font-size: 1.125em;
+}
+.prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.prose :is(ul, ol) {
+  padding-left: 1.5em;
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li,
+.prose li > * + * {
+  margin-top: 0.5em;
+}
+.prose code {
+  font-size: 0.875em;
+  background: var(--muted);
+  padding: 0.1em 0.3em;
+  border-radius: 0.25em;
+}
+.prose pre {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--muted);
+  overflow: auto;
+  line-height: 1.5;
+}
+.prose pre code {
+  padding: 0;
+}
+.prose blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 1em;
+}
+.prose hr {
+  border-color: var(--border);
+}
+.prose table {
+  display: block;
+  overflow: auto;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: normal;
+}
+.prose :is(th, td) {
+  padding: 0.6rem 1rem 0.6rem 0;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}

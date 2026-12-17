@@ -1,0 +1,10 @@
+# Local database, log and rendered copies of the schema
+/data/
+/logs/
+/fields.yaml
+/types.yaml
+/navigation.yaml
+/views/
+
+# Explorer build
+/web/

@@ -1,0 +1,95 @@
+# Binder configuration only. Records come from the project's llp/ directory.
+- configs:
+    - key: number
+      type: Field
+      name: LLP number
+      dataType: plaintext
+      plaintextFormat: word
+      unique: true
+    - key: kind
+      type: Field
+      name: Document type
+      dataType: plaintext
+      plaintextFormat: word
+    - key: state
+      type: Field
+      name: LLP status
+      dataType: option
+      options:
+        - { key: Draft, name: Draft }
+        - { key: Review, name: Review }
+        - { key: Accepted, name: Accepted }
+        - { key: Active, name: Active }
+        - { key: Superseded, name: Superseded }
+        - { key: Tombstoned, name: Tombstoned }
+    - key: systems
+      type: Field
+      name: Systems
+      dataType: plaintext
+      plaintextFormat: phrase
+      allowMultiple: true
+    - key: author
+      type: Field
+      name: Author
+      dataType: plaintext
+      plaintextFormat: line
+    - key: date
+      type: Field
+      name: Date
+      dataType: date
+    - key: related
+      type: Field
+      name: Related LLPs
+      dataType: relation
+      allowMultiple: true
+      range: [LLP]
+    - key: body
+      type: Field
+      name: Document body
+      dataType: richtext
+      richtextFormat: section
+      sectionDepth: 1
+    - key: suffix
+      type: Field
+      name: Filename suffix
+      dataType: plaintext
+      plaintextFormat: word
+    - key: LLP
+      type: Type
+      name: LLP document
+      fields:
+        - key: { required: true }
+        - suffix: { required: true }
+        - number: { required: true }
+        - title: { required: true }
+        - kind: { required: true }
+        - state: { required: true }
+        - systems: { required: true }
+        - author: { required: true }
+        - date: { required: true }
+        - related
+        - body: { required: true }
+
+- configs:
+    - key: llp
+      type: View
+      name: LLP document
+      preamble: [related]
+      viewFormat: document
+      viewContent: |
+        # LLP {number}: {title}
+
+        **Type:** {kind}
+        **Status:** {state}
+        **Systems:** {systems}
+        **Author:** {author}
+        **Date:** {date}
+
+        {body}
+
+    - key: documents
+      type: Navigation
+      where: { type: LLP }
+      includes: { suffix: true }
+      path: "{key}.{suffix}"
+      view: llp
